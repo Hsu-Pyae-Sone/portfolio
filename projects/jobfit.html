@@ -77,7 +77,7 @@
               <li><strong>Front end:</strong> React and Next.js in TypeScript with Material UI and Tailwind CSS, deployed on Vercel.</li>
               <li><strong>API:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
               <li><strong>Database:</strong> a 12-table PostgreSQL database on Supabase, built with SQL migrations, with row-level security on every table.</li>
-              <li><strong>Job data:</strong> 5 job-board APIs behind a 24-hour cache.</li>
+              <li><strong>Job data:</strong> 5 job-board APIs, with results cached for 1 to 24 hours depending on each source&rsquo;s limits.</li>
               <li><strong>AI:</strong> ten features on the Claude API, including requirement extraction, the evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</li>
               <li><strong>Tests:</strong> 94 automated tests in Vitest, including tests of who can see which data.</li>
             </ul>
@@ -87,7 +87,7 @@
             <div class="decision"><h3>AI makes up experience</h3><p>Truth checks run in code, not in the model. Quoted evidence must appear in the user's own text, or the match is downgraded. Numbers the user never gave are flagged, and the match score is calculated by code.</p><p class="why">A tool that helps people apply for jobs can't put claims in their mouth.</p></div>
             <div class="decision"><h3>Job ads can contain instructions</h3><p>Text from users and job ads is always treated as data, never as instructions, to guard against prompt injection.</p></div>
             <div class="decision"><h3>Personal data in a shared database</h3><p>Row-level security on every table, and automated tests that check who can see which data.</p></div>
-            <div class="decision"><h3>API limits and cost</h3><p>A 24-hour cache keeps the job boards within a 500-request limit. AI answers are cached for 14 days (SHA-256 key), and each user gets 40 AI requests a day.</p></div>
+            <div class="decision"><h3>API limits and cost</h3><p>Job-board results are cached, and Jooble for a full 24 hours, because its free key allows only 500 requests in total. AI answers are cached for 14 days (SHA-256 key), and each user gets 40 AI requests a day.</p></div>
             <div class="decision"><h3>AI calls fail in many ways</h3><p>Consent comes first, and the app shows clear messages for refusals, cut-off answers and rate limits.</p></div>
           </section>
           <section class="cs-sec" id="results">
