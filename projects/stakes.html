@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stakes by Kaleva case study | Hsu Pyae Sone</title>
-  <meta name="description" content="Case study: Stakes by Kaleva, 2nd place at JunctionX Oulu 2026. A simulator that shows what each Liiga goal is worth for playoff chances.">
+  <meta name="description" content="Case study: Stakes by Kaleva, 2nd place at JunctionX Oulu 2026. Shows what every Liiga goal was worth for each team's playoff chances, with AI stories checked by code.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,35 +31,93 @@
     <div class="wrap">
       <section class="cs-hero">
         <a class="back" href="../index.html#projects">Back to all projects</a>
-        <div class="tags"><span class="tag award">2nd place</span><span class="tag">Hackathon</span><span class="tag">Front end</span></div>
+        <div class="tags"><span class="tag award">2nd place</span><span class="tag">Hackathon</span><span class="tag">Front end</span><span class="tag">AI</span></div>
         <h1>Stakes by Kaleva</h1>
-        <p class="lede">Shows what each Liiga ice hockey goal was worth for every team's chance of making the playoffs. Built for Kaleva Media's "Beyond the Scoreboard" challenge.</p>
+        <p class="lede">After every goal, Stakes re-simulates the rest of the Liiga season and shows how each team's playoff chance moved. AI writes short stories for fans, and code checks every number before anything is published.</p>
         <div class="links"><a class="btn" href="https://panokset.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn ghost" href="https://github.com/Arkar-MyintMyat/JunctionXOulu-Hackathon-" target="_blank" rel="noopener">GitHub</a></div>
-        <dl class="cs-facts"><div><dt>Role</dt><dd>Front-end developer</dd></div><div><dt>Team</dt><dd>3 people, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>23 – 25 Oct 2026, JunctionX Oulu</dd></div><div><dt>Result</dt><dd>2nd place</dd></div></dl>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Front-end developer (Next.js, TypeScript)</dd></div><div><dt>Team</dt><dd>3 people, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>23 – 25 Oct 2026, JunctionX Oulu</dd></div><div><dt>Result</dt><dd>2nd place, Kaleva Media challenge</dd></div></dl>
       </section>
       <div class="cs-body">
+        <figure><img src="../assets/stakes/widget.webp" alt="The Stakes widget in a match article: the Matchstake chart and the Goalwave table for Kärpät 2–3 Pelicans" width="1300" height="795"><figcaption>The Stakes widget inside a mock-up Kaleva match article. Matchstake on the left, Goalwave on the right.</figcaption></figure>
         <section>
-          <h2>The challenge</h2>
+          <h2>The problem</h2>
           <div class="text">
-            <p>A score tells fans who won. It doesn't tell them what the goal meant for the season. Kaleva Media asked teams to go beyond the scoreboard, so we built a product that shows how each goal moves every team's playoff chances, ready to embed in a news article.</p>
+            <p>Sports coverage reports the result but rarely what it means. A single goal in a mid-table game can move a rival's playoff chance by ten points, and fans never see it. Kaleva Media's challenge asked teams to go "beyond the scoreboard".</p>
+            <p>AI could write that kind of content cheaply, but language models make up numbers. A newsroom can't publish a story with a wrong statistic, so every AI sentence had to be checkable.</p>
+          </div>
+        </section>
+        <section>
+          <h2>What Stakes does</h2>
+          <div class="text">
+            <ul>
+              <li><strong>Before the game:</strong> what tonight is worth, meaning each team's playoff chance after a win and after a loss.</li>
+              <li><strong>During the game:</strong> alerts such as "that goal cost Kärpät 10 points", even for teams that aren't playing.</li>
+              <li><strong>After the game:</strong> an article widget where the playoff line jumps at every goal and the league table re-sorts.</li>
+              <li><strong>Between games:</strong> a scenario explorer where fans pick upcoming results and see the odds change.</li>
+              <li><strong>In the newsroom:</strong> an editor queue showing which AI stories the checker held back, and why.</li>
+            </ul>
+            <figure><img src="../assets/stakes/matchstake.webp" alt="Matchstake chart: Kärpät playoff chance from 34% at kick-off to 29% at full time, with each goal marked" loading="lazy" width="823" height="469"><figcaption>Matchstake replay of Kärpät 2–3 Pelicans (OT). Kärpät fell from 34% at kick-off to 29%; Pelicans rose from 68% to 73%.</figcaption></figure>
           </div>
         </section>
         <section>
           <h2>My part</h2>
           <div class="text">
-            <p>I built the front end in Next.js and TypeScript:</p>
+            <p>The team shared the Next.js front end. My parts of it:</p>
             <ul>
-              <li><strong>Goalwave:</strong> a live table that re-sorts the teams after each goal and shows the change in each team's playoff chance.</li>
-              <li><strong>Scenario explorer:</strong> fans pick results for upcoming games, and the picks are sent to the simulation API.</li>
-              <li><strong>Story panel</strong> and the widget inside a mock-up Kaleva article.</li>
+              <li><strong>Goalwave:</strong> the live league table that re-sorts after every goal and shows how each team's playoff chance changed, coloured by playoff zone.</li>
+              <li><strong>Scenario explorer:</strong> fans pick results for their team's next games, and the picks go to the simulation API, the only calculation that runs live.</li>
+              <li><strong>Story panel:</strong> the match summary that explains, in plain words, what the result did to a team's chances.</li>
+              <li><strong>Article widget:</strong> placing all of it inside a mock-up Kaleva match article, so judges could see it the way a reader would.</li>
             </ul>
+            <div class="split split-tall">
+            <figure><img src="../assets/stakes/goalwave.webp" alt="Goalwave table: Liiga teams with their playoff chance and change after the match" loading="lazy" width="472" height="727"><figcaption>Goalwave: Pelicans up 5 points, Kärpät down 5.</figcaption></figure>
+              <p class="note">Goalwave colours each team by playoff zone: straight to the quarterfinals, play-in round, out of the playoffs, or the relegation fight. The two teams in the match are highlighted so readers can find them at a glance.</p>
+            </div>
+            <figure><img src="../assets/stakes/explorer.webp" alt="Scenario explorer: pick results for upcoming games and see the playoff chance change" loading="lazy" width="1300" height="274"><figcaption>The scenario explorer as it appears in the article.</figcaption></figure>
+            <p class="after-figs">The product idea and the pitch were shared. Arkar Myint Myat built the back end, the simulation logic and the AI stories.</p>
           </div>
         </section>
         <section>
-          <h2>The team's model</h2>
+          <h2>How it works</h2>
           <div class="text">
-            <p>Data came from the Liiga API: two seasons of schedules, results and goals (480 and 544 games), saved as JSON. The back end, built in FastAPI, runs a NumPy Monte Carlo simulation with Poisson-distributed goals, 10,000 simulated seasons per moment, and was tested on a past season.</p>
-            <p>An LLM writes the words only. Code fills in every number, and a rule-based checker blocks unsupported claims. Three people and their coding agents worked from shared AGENTS.md rules and fixed API contracts.</p>
+            <ol>
+              <li><strong>Data:</strong> two seasons of Liiga schedules, results and goals (480 and 544 games) from the Liiga API.</li>
+              <li><strong>Simulation:</strong> each team's attack and defence strength, pulled toward the league average so small samples don't overreact. Goals come from a Poisson model with home advantage, overtime is 50/50, and Liiga's points and tie-break rules are applied. 10,000 seasons are simulated for every moment of a match.</li>
+              <li><strong>Precompute:</strong> odds, facts and stories are saved as JSON, so pages load fast and the demo still works if the free back end is asleep.</li>
+              <li><strong>API:</strong> FastAPI serves matches, odds, stories and the editor queue. <code>POST /api/simulate</code> is the one live calculation, used by the scenario explorer.</li>
+              <li><strong>Front end:</strong> Next.js plays the saved match back goal by goal.</li>
+            </ol>
+            <p>Three people and their coding agents worked from shared AGENTS.md rules and fixed API contracts, which let us build the front end and back end at the same time.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Keeping AI honest</h2>
+          <div class="text">
+            <p>The language model writes words only. It writes around placeholders, and code fills in every number from a fact sheet. A plain-code checker, with no AI involved, blocks a story if:</p>
+            <ul>
+              <li>the AI typed a number itself instead of using a fact,</li>
+              <li>it uses a fact that isn't in that moment's fact sheet, or claims a fact it doesn't show,</li>
+              <li>it names a team or player who isn't in the fact sheet,</li>
+              <li>it's longer than 60 words, or mentions betting, injuries or guarantees.</li>
+            </ul>
+            <p>Every probability is labelled as a model estimate, and if a team's chance moves 25 points or more, an editor sees the story even when it passes.</p>
+            <figure><img src="../assets/stakes/queue.webp" alt="Editor queue: 10 AI stories, 9 published automatically, 1 held because it said 38% where the fact sheet says 29%" loading="lazy" width="1022" height="1090"><figcaption>In the demo game the AI wrote 10 stories. 9 passed and published on their own; 1 was held because it said 38% where the fact sheet says 29%, and the checker suggested the fix.</figcaption></figure>
+          </div>
+        </section>
+        <section>
+          <h2>Testing</h2>
+          <div class="text">
+            <p>The back end has a pytest suite, and the model was backtested on a past season (Brier score). A test option plants a wrong number in an already-verified story to prove the checker catches it.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Result</h2>
+          <div class="text">
+            <ul>
+              <li><strong>2nd place</strong> in Kaleva Media's "Beyond the Scoreboard" challenge at JunctionX Oulu 2026.</li>
+              <li><strong>10,000 simulated seasons</strong> behind every moment of a match.</li>
+              <li><strong>0 numbers</strong> written by the AI itself.</li>
+            </ul>
           </div>
         </section>
         <nav class="cs-next" aria-label="More projects">
