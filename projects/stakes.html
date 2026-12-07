@@ -56,24 +56,37 @@
               <li><strong>Between games:</strong> a scenario explorer where fans pick upcoming results and see the odds change.</li>
               <li><strong>In the newsroom:</strong> an editor queue showing which AI stories the checker held back, and why.</li>
             </ul>
-            <figure><img src="../assets/stakes/matchstake.webp" alt="Matchstake chart: Kärpät playoff chance from 34% at kick-off to 29% at full time, with each goal marked" loading="lazy" width="823" height="469"><figcaption>Matchstake replay of Kärpät 2–3 Pelicans (OT). Kärpät fell from 34% at kick-off to 29%; Pelicans rose from 68% to 73%.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/stakes/matchstake.webp" target="_blank" rel="noopener"><img src="../assets/stakes/matchstake.webp" alt="Matchstake chart: Kärpät playoff chance from 34% at kick-off to 29% at full time, with each goal marked" loading="lazy" width="823" height="469"></a><figcaption>Matchstake replay of Kärpät 2–3 Pelicans (OT). Kärpät fell from 34% at kick-off to 29%; Pelicans rose from 68% to 73%.</figcaption></figure>
           </div>
         </section>
         <section>
           <h2>My part</h2>
           <div class="text">
-            <p>The team shared the Next.js front end. My parts of it:</p>
-            <ul>
-              <li><strong>Goalwave:</strong> the live league table that re-sorts after every goal and shows how each team's playoff chance changed, coloured by playoff zone.</li>
-              <li><strong>Scenario explorer:</strong> fans pick results for their team's next games, and the picks go to the simulation API, the only calculation that runs live.</li>
-              <li><strong>Story panel:</strong> the match summary that explains, in plain words, what the result did to a team's chances.</li>
-              <li><strong>Article widget:</strong> placing all of it inside a mock-up Kaleva match article, so judges could see it the way a reader would.</li>
-            </ul>
+            <p>The team shared the Next.js front end. I built the parts readers see after the game and between games.</p>
+
+            <h3>Goalwave, the live playoff race</h3>
+            <p>A league table that re-sorts after every goal and shows how each team's chance of a top-12 finish changed. Rows are coloured by playoff zone (straight to the quarterfinals, play-in round, out, or the relegation fight), the two teams in the match are outlined, and arrows show who moved up or down.</p>
             <div class="split split-tall">
-            <figure><img src="../assets/stakes/goalwave.webp" alt="Goalwave table: Liiga teams with their playoff chance and change after the match" loading="lazy" width="472" height="727"><figcaption>Goalwave: Pelicans up 5 points, Kärpät down 5.</figcaption></figure>
-              <p class="note">Goalwave colours each team by playoff zone: straight to the quarterfinals, play-in round, out of the playoffs, or the relegation fight. The two teams in the match are highlighted so readers can find them at a glance.</p>
+            <figure><a class="zoom" href="../assets/stakes/goalwave.webp" target="_blank" rel="noopener"><img src="../assets/stakes/goalwave.webp" alt="Goalwave table: Pelicans up 5 points to 73%, Kärpät down 5 to 29%, rows coloured by playoff zone" loading="lazy" width="472" height="724"></a><figcaption>Pelicans up 5 points, Kärpät down 5.</figcaption></figure>
+              <div>
+            <figure><a class="zoom" href="../assets/stakes/story-panel.webp" target="_blank" rel="noopener"><img src="../assets/stakes/story-panel.webp" alt="Story panel: Kärpät lost 2–3 to Pelicans in overtime; playoff chance 34% to 29%; biggest moment at 59:22" loading="lazy" width="829" height="283"></a><figcaption>The story panel, the match explained in plain words.</figcaption></figure>
+                <p class="note">The story panel turns the numbers into sentences: the result, the change in playoff chance, which goal mattered most, and the next game. Every number comes from the Liiga data and the model.</p>
+              </div>
             </div>
-            <figure><img src="../assets/stakes/explorer.webp" alt="Scenario explorer: pick results for upcoming games and see the playoff chance change" loading="lazy" width="1300" height="274"><figcaption>The scenario explorer as it appears in the article.</figcaption></figure>
+
+            <h3>Scenario explorer</h3>
+            <p>Fans pick a team, choose results for its next 8 games (win, overtime win, overtime loss, loss or leave it open) and press Simulate. The page sends the picks to the simulation API and shows the new chances next to the old ones. Games left open are simulated.</p>
+            <figure><a class="zoom" href="../assets/stakes/explorer-teaser.webp" target="_blank" rel="noopener"><img src="../assets/stakes/explorer-teaser.webp" alt="Scenario explorer teaser in the article: pick a team, choose results, press Simulate" loading="lazy" width="1303" height="274"></a><figcaption>In the article: a short preview that leads into the explorer.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/stakes/explorer.webp" target="_blank" rel="noopener"><img src="../assets/stakes/explorer.webp" alt="Scenario explorer before picking results: Kärpät 24% to reach the quarterfinals and 84% to make the playoffs" loading="lazy" width="1033" height="1147"></a><figcaption>Before: Kärpät at 24% for the quarterfinals and 84% for the playoffs.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/stakes/explorer-picks.webp" target="_blank" rel="noopener"><img src="../assets/stakes/explorer-picks.webp" alt="Scenario explorer after picking 8 results: Kärpät rises to 27% and 90%, with the change shown for every team" loading="lazy" width="1219" height="1135"></a><figcaption>After 8 picks: 27% (+3) and 90% (+5), with the change for every team.</figcaption></figure>
+            <p class="after-figs">Each request runs 2,000 simulated seasons and answers in a few seconds.</p>
+
+            <h3>Built for Kaleva's business</h3>
+            <p>The explorer is a subscriber feature: readers who aren't subscribed see an invitation to subscribe or preview it. The article mock-up also has an ad slot for a (fictional) sports-equipment advertiser, to show where Stakes could earn money for a publisher.</p>
+            <div class="split">
+            <figure><a class="zoom" href="../assets/stakes/subscriber-gate.webp" target="_blank" rel="noopener"><img src="../assets/stakes/subscriber-gate.webp" alt="Subscriber gate: the scenario explorer is for subscribers, with Subscribe to Kaleva and Preview buttons" loading="lazy" width="469" height="216"></a><figcaption>Subscriber gate.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/stakes/ad-slot.webp" target="_blank" rel="noopener"><img src="../assets/stakes/ad-slot.webp" alt="Ad mock-up in the article for a fictional sports-equipment advertiser" loading="lazy" width="561" height="207"></a><figcaption>Ad slot (fictional advertiser).</figcaption></figure>
+            </div>
             <p class="after-figs">The product idea and the pitch were shared. Arkar Myint Myat built the back end, the simulation logic and the AI stories.</p>
           </div>
         </section>
@@ -84,7 +97,7 @@
               <li><strong>Data:</strong> two seasons of Liiga schedules, results and goals (480 and 544 games) from the Liiga API.</li>
               <li><strong>Simulation:</strong> each team's attack and defence strength, pulled toward the league average so small samples don't overreact. Goals come from a Poisson model with home advantage, overtime is 50/50, and Liiga's points and tie-break rules are applied. 10,000 seasons are simulated for every moment of a match.</li>
               <li><strong>Precompute:</strong> odds, facts and stories are saved as JSON, so pages load fast and the demo still works if the free back end is asleep.</li>
-              <li><strong>API:</strong> FastAPI serves matches, odds, stories and the editor queue. <code>POST /api/simulate</code> is the one live calculation, used by the scenario explorer.</li>
+              <li><strong>API:</strong> FastAPI serves matches, odds, stories and the editor queue. <code>POST /api/simulate</code> is the one live calculation: the scenario explorer, which runs 2,000 seasons per request.</li>
               <li><strong>Front end:</strong> Next.js plays the saved match back goal by goal.</li>
             </ol>
             <p>Three people and their coding agents worked from shared AGENTS.md rules and fixed API contracts, which let us build the front end and back end at the same time.</p>
@@ -101,7 +114,7 @@
               <li>it's longer than 60 words, or mentions betting, injuries or guarantees.</li>
             </ul>
             <p>Every probability is labelled as a model estimate, and if a team's chance moves 25 points or more, an editor sees the story even when it passes.</p>
-            <figure><img src="../assets/stakes/queue.webp" alt="Editor queue: 10 AI stories, 9 published automatically, 1 held because it said 38% where the fact sheet says 29%" loading="lazy" width="1022" height="1090"><figcaption>In the demo game the AI wrote 10 stories. 9 passed and published on their own; 1 was held because it said 38% where the fact sheet says 29%, and the checker suggested the fix.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/stakes/queue.webp" target="_blank" rel="noopener"><img src="../assets/stakes/queue.webp" alt="Editor queue: 10 AI stories, 9 published automatically, 1 held because it said 38% where the fact sheet says 29%" loading="lazy" width="1051" height="1086"></a><figcaption>In the demo game the AI wrote 10 stories. 9 passed and published on their own; 1 was held because it said 38% where the fact sheet says 29%, and the checker suggested the fix.</figcaption></figure>
           </div>
         </section>
         <section>

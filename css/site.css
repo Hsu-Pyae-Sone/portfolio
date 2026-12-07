@@ -306,6 +306,10 @@ p { margin: 0 0 1em; }
 .cs-body section:last-child { border-bottom: 0; }
 .cs-body h2 { font-size: var(--t-lg); }
 .cs-body .text { max-width: 64ch; }
+.cs-body h3 { font-size: var(--t-md); margin: 2.25rem 0 0.6rem; }
+.cs-body h3:first-of-type { margin-top: 1.75rem; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom:hover img { border-color: var(--slate); }
 .cs-body ul { padding-left: 1.2rem; margin: 0 0 1em; }
 .cs-body ul li { margin-bottom: 0.5rem; }
 .cs-body figure { margin: 1.5rem 0 0; }
