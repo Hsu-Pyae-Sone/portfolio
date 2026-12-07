@@ -1,0 +1,6 @@
+# Keep links from CVs that were already sent working
+/case-study-recovio        /projects/recovio.html            301
+/case-study-recovio.html   /projects/recovio.html            301
+/CV/Hsu_Pyae_Sone_CV.pdf   /assets/cv/Hsu_Pyae_Sone_CV.pdf   301
+/case-study-kkollect       /projects/kkollect.html           301
+/case-study-kkollect.html  /projects/kkollect.html           301

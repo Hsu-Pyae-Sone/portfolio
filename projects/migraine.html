@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MigraineMSense case study | Hsu Pyae Sone</title>
+  <meta name="description" content="Case study: MigraineMSense, a Junction 2025 hackathon app that forecasts migraine risk and alerts users through push notifications.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Hsu Pyae Sone</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="cs-hero">
+        <a class="back" href="../index.html#projects">Back to all projects</a>
+        <div class="tags"><span class="tag">Hackathon</span><span class="tag">Mobile</span><span class="tag">Machine learning</span></div>
+        <h1>MigraineMSense</h1>
+        <p class="lede">A mobile app that forecasts migraine risk for the next hour and sends an alert when the risk passes a set limit.</p>
+        <div class="links"><a class="btn" href="https://youtube.com/shorts/_LTbAN0v-o4" target="_blank" rel="noopener">Watch demo</a><a class="btn ghost" href="https://github.com/YarZarM/Migraine_Junction" target="_blank" rel="noopener">App repo</a><a class="btn ghost" href="https://github.com/MSenseJunction/migrained_LSTM" target="_blank" rel="noopener">LSTM service</a></div>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Mobile developer</dd></div><div><dt>Team</dt><dd>Hackathon team, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>14 – 16 Nov 2025, Junction 2025</dd></div><div><dt>Stack</dt><dd>React Native (Expo), Express, Supabase, Keras, FastAPI</dd></div></dl>
+      </section>
+      <div class="cs-body">
+        <section>
+          <h2>The idea</h2>
+          <div class="text">
+            <p>Migraines often follow patterns in workload, stress and sleep. If an app can see the risk rising, it can warn the person early enough to act.</p>
+          </div>
+        </section>
+        <section>
+          <h2>My part</h2>
+          <div class="text">
+            <ul>
+              <li>Built the main screen of the React Native (Expo) app.</li>
+              <li>Worked on push notifications from the Express and Supabase back end through Firebase Cloud Messaging. An alert goes out when the predicted risk passes a set limit.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2>The team's data and model</h2>
+          <div class="text">
+            <p>The model was trained on 14,400 hours (600 days) of synthetic data: workload, stress and heart-rate variability. The data was standard-scaled, cut into 24-hour windows and split 70/15/15 in time order.</p>
+            <p>A two-layer LSTM in Keras (64 and 32 units, with dropout and early stopping) reached a test error (MAE) of 0.057 on the synthetic data. A FastAPI service returns the next-hour risk and the top 3 contributing factors, using integrated gradients.</p>
+            <p class="note">The data is synthetic. This is a working prototype of the pipeline, not a validated medical tool.</p>
+          </div>
+        </section>
+        <nav class="cs-next" aria-label="More projects">
+          <a href="../index.html#projects">All projects</a>
+          <a href="king-of-cards.html">Next: King of Cards</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Hsu Pyae Sone, Oulu, Finland</span>
+      <nav aria-label="Footer">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="mailto:hps.dev.mm@gmail.com">Email</a>
+        <a href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>

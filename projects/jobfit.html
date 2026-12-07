@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobfit case study | Hsu Pyae Sone</title>
+  <meta name="description" content="Case study: Jobfit, a full-stack Next.js and PostgreSQL platform that helps job seekers tailor CVs and track applications.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Hsu Pyae Sone</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="cs-hero">
+        <a class="back" href="../index.html#projects">Back to all projects</a>
+        <div class="tags"><span class="tag live">Live beta</span><span class="tag">Full stack</span><span class="tag">AI</span></div>
+        <h1>Jobfit</h1>
+        <p class="lede">A web platform that helps job seekers understand what a job asks for, tailor their CV to it, and keep track of their applications.</p>
+        <div class="links"><a class="btn" href="https://jobfitapp.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn ghost" href="https://github.com/Hsu-Pyae-Sone/jobfit" target="_blank" rel="noopener">GitHub</a></div>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>Invite-only private beta, 10 users</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Vercel</dd></div></dl>
+      </section>
+      <div class="cs-body">
+        <section>
+          <h2>The problem</h2>
+          <div class="text">
+            <p>Job seekers send the same CV to very different jobs, and it's hard to tell which requirements they actually meet. AI tools can rewrite a CV in seconds, but they also make up experience the person doesn't have.</p>
+            <p>I wanted a tool that tailors applications quickly while every claim stays traceable to the user's own words.</p>
+          </div>
+        </section>
+        <section>
+          <h2>What I built</h2>
+          <div class="text">
+            <ul>
+              <li><strong>Front end:</strong> React and Next.js in TypeScript with Material UI and Tailwind CSS, deployed on Vercel.</li>
+              <li><strong>Back end:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
+              <li><strong>Database:</strong> a 12-table PostgreSQL database on Supabase, built with SQL migrations, with row-level security on every table.</li>
+              <li><strong>Job data:</strong> 5 job-board APIs with a 24-hour cache, so the app stays within a 500-request limit.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2>AI features</h2>
+          <div class="text">
+            <p>Ten features run on the Claude API, including job-requirement extraction, an evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</p>
+            <ul>
+              <li><strong>Truth checks in code:</strong> quoted evidence must appear in the user's own text, or the match is downgraded. Numbers the user never gave are flagged. The match score is calculated by code, not by the model.</li>
+              <li><strong>Security:</strong> text from users and job ads is treated as data, not instructions, to guard against prompt injection.</li>
+              <li><strong>Cost and errors:</strong> a 14-day answer cache (SHA-256 key), 40 AI requests per user per day, consent first, and clear messages for refusals, cut-off answers and rate limits.</li>
+            </ul>
+            <p class="note">AI features are switched off in the current beta.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Quality</h2>
+          <div class="text">
+            <p>94 automated tests pass in Vitest, including tests of who can see which data. I built Jobfit with Claude Code as my coding agent: I planned small tasks, reviewed every change before accepting it, and checked the results with tests and type checks.</p>
+          </div>
+        </section>
+        <nav class="cs-next" aria-label="More projects">
+          <a href="../index.html#projects">All projects</a>
+          <a href="stakes.html">Next: Stakes by Kaleva</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Hsu Pyae Sone, Oulu, Finland</span>
+      <nav aria-label="Footer">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="mailto:hps.dev.mm@gmail.com">Email</a>
+        <a href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>

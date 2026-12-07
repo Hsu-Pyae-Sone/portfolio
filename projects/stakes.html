@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stakes by Kaleva case study | Hsu Pyae Sone</title>
+  <meta name="description" content="Case study: Stakes by Kaleva, 2nd place at JunctionX Oulu 2026. A simulator that shows what each Liiga goal is worth for playoff chances.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Hsu Pyae Sone</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="cs-hero">
+        <a class="back" href="../index.html#projects">Back to all projects</a>
+        <div class="tags"><span class="tag award">2nd place</span><span class="tag">Hackathon</span><span class="tag">Front end</span></div>
+        <h1>Stakes by Kaleva</h1>
+        <p class="lede">Shows what each Liiga ice hockey goal was worth for every team's chance of making the playoffs. Built for Kaleva Media's "Beyond the Scoreboard" challenge.</p>
+        <div class="links"><a class="btn" href="https://panokset.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn ghost" href="https://github.com/Arkar-MyintMyat/JunctionXOulu-Hackathon-" target="_blank" rel="noopener">GitHub</a></div>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Front-end developer</dd></div><div><dt>Team</dt><dd>3 people, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>23 – 25 Oct 2026, JunctionX Oulu</dd></div><div><dt>Result</dt><dd>2nd place</dd></div></dl>
+      </section>
+      <div class="cs-body">
+        <section>
+          <h2>The challenge</h2>
+          <div class="text">
+            <p>A score tells fans who won. It doesn't tell them what the goal meant for the season. Kaleva Media asked teams to go beyond the scoreboard, so we built a product that shows how each goal moves every team's playoff chances, ready to embed in a news article.</p>
+          </div>
+        </section>
+        <section>
+          <h2>My part</h2>
+          <div class="text">
+            <p>I built the front end in Next.js and TypeScript:</p>
+            <ul>
+              <li><strong>Goalwave:</strong> a live table that re-sorts the teams after each goal and shows the change in each team's playoff chance.</li>
+              <li><strong>Scenario explorer:</strong> fans pick results for upcoming games, and the picks are sent to the simulation API.</li>
+              <li><strong>Story panel</strong> and the widget inside a mock-up Kaleva article.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2>The team's model</h2>
+          <div class="text">
+            <p>Data came from the Liiga API: two seasons of schedules, results and goals (480 and 544 games), saved as JSON. The back end, built in FastAPI, runs a NumPy Monte Carlo simulation with Poisson-distributed goals, 10,000 simulated seasons per moment, and was tested on a past season.</p>
+            <p>An LLM writes the words only. Code fills in every number, and a rule-based checker blocks unsupported claims. Three people and their coding agents worked from shared AGENTS.md rules and fixed API contracts.</p>
+          </div>
+        </section>
+        <nav class="cs-next" aria-label="More projects">
+          <a href="../index.html#projects">All projects</a>
+          <a href="migraine.html">Next: MigraineMSense</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Hsu Pyae Sone, Oulu, Finland</span>
+      <nav aria-label="Footer">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="mailto:hps.dev.mm@gmail.com">Email</a>
+        <a href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
