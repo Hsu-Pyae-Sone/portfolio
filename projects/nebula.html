@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebula case study | Hsu Pyae Sone</title>
+  <meta name="description" content="UX case study: Nebula, a dream-journal mobile app that lets people record a dream by voice or text the moment they wake up.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Hsu Pyae Sone</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="cs-hero">
+        <a class="back" href="../index.html#projects">Back to all projects</a>
+        <div class="tags"><span class="tag">UX/UI</span><span class="tag">Mobile</span></div>
+        <h1>Nebula</h1>
+        <p class="lede">A dream-journal mobile app that lets people record a dream by voice or text the moment they wake up, before it fades.</p>
+        <div class="links"><a class="btn" href="https://www.behance.net/gallery/254698193/Nebula-Dream-RecordMobile-Application" target="_blank" rel="noopener">Team presentation on Behance</a></div>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>UX/UI Designer</dd></div><div><dt>Team</dt><dd>Team of 4</dd></div><div><dt>When</dt><dd>Jul – Aug 2026, 4 weeks</dd></div><div><dt>Methods</dt><dd>Interviews, persona, journey map, information architecture, Figma</dd></div></dl>
+      </section>
+      <figure class="cs-cover"><img src="../assets/nebula/cover.webp" alt="Nebula splash screen on a phone: a glowing moon above the words Whisper Your Dream to Life" width="1400" height="967"><figcaption>Nebula on a phone.</figcaption></figure>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#process">Design process</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
+            <li><a href="#challenges">Challenges and decisions</a></li>
+            <li><a href="#results">Results</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="problem">
+            <h2>Problem</h2>
+            <p>Dreams fade within minutes of waking up, so people lose them before they can write them down. Journaling apps make it harder: they take too many steps and too much time for someone who is still half asleep.</p>
+            <p>We designed for three groups: young people who like to track their dreams and want to know what they mean, creative people who find ideas in their dreams, and stressed people who want to understand their bad dreams and sleep better.</p>
+          </section>
+          <section class="cs-sec" id="solution">
+            <h2>Solution</h2>
+            <p>A calm, simple app for capturing a dream straight after waking, by voice or by text, and coming back to it later.</p>
+            <ul>
+              <li><strong>Record:</strong> tap to speak, or type, then add the mood, a symbol and whether it was a nightmare.</li>
+              <li><strong>Reflect:</strong> each saved dream has a preview with an AI meaning.</li>
+              <li><strong>Look back:</strong> a searchable library and dream insights by week, month and year.</li>
+              <li><strong>Make it a habit:</strong> a morning reminder, plus sleep music and articles.</li>
+            </ul>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
+            <ul>
+              <li><strong>Information architecture:</strong> I structured the whole app, from language choice and onboarding to the record flow, profile and categories.</li>
+              <li><strong>Final screens:</strong> I designed around 20 of the final screens, counting light and dark versions, including the home screen, log in, sign up and the password reset flow.</li>
+            </ul>
+            <p>With the team I also worked on the user interviews, persona, empathy and journey maps, user flows, and the low- and mid-fidelity wireframes.</p>
+          </section>
+          <section class="cs-sec" id="process">
+            <h2>Design process</h2>
+            <h3>Research</h3>
+            <p>We interviewed people about the first minutes after waking, using 10 questions such as "What goes through your mind in the first 60 seconds after you open your eyes in the morning?" and "What reservations or privacy concerns do you have about storing personal thoughts and dreams in an app?"</p>
+            <figure><a class="zoom" href="../assets/nebula/persona.webp" target="_blank" rel="noopener"><img src="../assets/nebula/persona.webp" alt="Persona Coral Lynn, 26, digital marketer: wants privacy, emotional insights and quick interpretations; frustrated by exposed thoughts and scattered information" loading="lazy" width="1147" height="472"></a><figcaption>Persona: "My dreams are my deepest secrets. I want to look back at them without worrying about something snooping."</figcaption></figure>
+            <figure><a class="zoom" href="../assets/nebula/empathy.webp" target="_blank" rel="noopener"><img src="../assets/nebula/empathy.webp" alt="Empathy map: says dreams fade within 5 minutes while struggling to type; thinks a voice entry would help; feels annoyed by slow apps in the morning" loading="lazy" width="1147" height="950"></a><figcaption>Empathy map: "My dreams fade away within 5 minutes while I'm struggling to type."</figcaption></figure>
+            <figure><a class="zoom" href="../assets/nebula/journey.webp" target="_blank" rel="noopener"><img src="../assets/nebula/journey.webp" alt="User journey map in five stages, from capturing a dream after waking to making dream journaling a daily habit, with pain points and opportunities" loading="lazy" width="1147" height="922"></a><figcaption>Journey map: five stages from capturing a dream to making it a habit, with the pain points and opportunities at each one.</figcaption></figure>
+            <h3>Information architecture</h3>
+            <p>I organised the app around one main path: from Home, Record Dreams leads to text or voice, then a preview, the details and save. Profile and Categories (music, articles and dream insights) sit one step off Home, so they never get in the way of recording.</p>
+            <figure class="fig-narrow"><a class="zoom" href="../assets/nebula/ia.webp" target="_blank" rel="noopener"><img src="../assets/nebula/ia.webp" alt="Information architecture: language selection, splash and onboarding, then sign up or log in, then Home with Profile, Record Dreams and Categories" loading="lazy" width="1110" height="2150"></a><figcaption>My information architecture for Nebula.</figcaption></figure>
+            <h3>Wireframes</h3>
+            <figure><a class="zoom" href="../assets/nebula/lofi.webp" target="_blank" rel="noopener"><img src="../assets/nebula/lofi.webp" alt="Low-fidelity wireframes of the Nebula screens" loading="lazy" width="1197" height="487"></a><figcaption>Low-fidelity wireframes.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/nebula/midfi.webp" target="_blank" rel="noopener"><img src="../assets/nebula/midfi.webp" alt="Mid-fidelity wireframes of the Nebula screens" loading="lazy" width="1146" height="493"></a><figcaption>Mid-fidelity wireframes.</figcaption></figure>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
+            <p>The final design uses deep purples, the Caprasimo display font and DM Sans for text.</p>
+            <figure><a class="zoom" href="../assets/nebula/flow.webp" target="_blank" rel="noopener"><img src="../assets/nebula/flow.webp" alt="Five Nebula screens: splash, language choice between English and Myanmar, onboarding about recording by voice or text, log in, and create account" loading="lazy" width="1536" height="624"></a><figcaption>From first launch to signing in: splash, language, onboarding, log in and create account.</figcaption></figure>
+          </section>
+          <section class="cs-sec" id="challenges">
+            <h2>Challenges and decisions</h2>
+            <div class="decision"><h3>Users are half asleep</h3><p>Typing is hard right after waking, so recording works by voice as well as by text, and the onboarding says so from the start.</p><p class="why">From the journey map: "Too sleepy to type on a keyboard."</p></div>
+            <div class="decision"><h3>Bright screens in a dark room</h3><p>A dark, low-glare design with soft purples and starry backgrounds.</p><p class="why">From the journey map: "Bright screen hurts eyes in the dark."</p></div>
+            <div class="decision"><h3>Keeping the main task in front</h3><p>In the information architecture, recording is the main path from Home, and everything else is one step to the side.</p></div>
+            <div class="decision"><h3>Two languages</h3><p>People choose English or Myanmar (Burmese) on the very first screen.</p></div>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results</h2>
+            <ul>
+              <li>30+ final screens designed in Figma in 4 weeks, by a team of 4.</li>
+            </ul>
+            <p>The full team presentation is on Behance, published by <a href="https://www.behance.net/gallery/254698193/Nebula-Dream-RecordMobile-Application" target="_blank" rel="noopener">May Thu Zar Khine</a>.</p>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="jobfit.html">Next: Jobfit</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Hsu Pyae Sone, Oulu, Finland</span>
+      <nav aria-label="Footer">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="mailto:hps.dev.mm@gmail.com">Email</a>
+        <a href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>

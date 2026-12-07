@@ -395,3 +395,4 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.cs-body figure.fig-narrow { max-width: 30rem; }
