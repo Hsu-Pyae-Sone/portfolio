@@ -251,13 +251,7 @@ p { margin: 0 0 1em; }
 /* typographic covers (no stock imagery) */
 .cover { position: relative; overflow: hidden; background: var(--snow); min-height: 220px; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cover-jobfit { background: var(--ink); color: var(--paper); display: grid; place-items: center; padding: 2rem; }
-.cover-jobfit .doc { width: min(320px, 100%); font-size: 0.82rem; }
-.cover-jobfit .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.cover-jobfit .row span:last-child { color: var(--cyan); }
-.cover-jobfit .doc-title { font-family: var(--font-display); font-size: var(--t-lg); margin-bottom: 0.75rem; }
-.cover-jobfit .bar { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.12); margin-top: 1rem; overflow: hidden; }
-.cover-jobfit .bar i { display: block; height: 100%; width: 78%; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+.cover-jobfit { background: #f6f4ef; }
 
 .cover-stakes { background: #102033; display: flex; align-items: flex-end; gap: 6%; padding: 1.5rem 1.5rem 0; }
 .cover-stakes i { flex: 1; background: #3a5d86; border-radius: 4px 4px 0 0; }

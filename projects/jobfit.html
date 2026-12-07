@@ -36,8 +36,9 @@
         <h1>Jobfit</h1>
         <p class="lede">A web platform that helps job seekers understand what a job asks for, tailor their CV to it, and keep track of their applications.</p>
         <div class="links"><a class="btn" href="https://jobfitapp.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn ghost" href="https://github.com/Hsu-Pyae-Sone/jobfit" target="_blank" rel="noopener">GitHub</a></div>
-        <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>Invite-only private beta, 10 users</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Vercel</dd></div></dl>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>Invite-only private beta, 10 users</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Claude or Gemini API, Vercel</dd></div></dl>
       </section>
+      <figure class="cs-cover"><img src="../assets/jobfit/score.webp" alt="Jobfit match analysis for a junior .NET developer job: 67 out of 100, a potential of 100 after the selected gaps are closed, and a table showing how each category adds to the score" width="1398" height="1015"><figcaption>A match analysis of a real job ad against my own CV. The score is calculated in code, and the table shows exactly how.</figcaption></figure>
 
       <div class="cs-layout">
         <nav class="toc" aria-label="Sections of this case study">
@@ -46,6 +47,7 @@
             <li><a href="#solution">Solution</a></li>
             <li><a href="#contribution">My contribution</a></li>
             <li><a href="#technical">Technical implementation</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
             <li><a href="#challenges">Challenges and decisions</a></li>
             <li><a href="#results">Results</a></li>
           </ul>
@@ -78,9 +80,16 @@
               <li><strong>API:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
               <li><strong>Database:</strong> a 12-table PostgreSQL database on Supabase, built with SQL migrations, with row-level security on every table.</li>
               <li><strong>Job data:</strong> 5 job-board APIs, with results cached for 1 to 24 hours depending on each source&rsquo;s limits.</li>
-              <li><strong>AI:</strong> ten features on the Claude API, including requirement extraction, the evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</li>
-              <li><strong>Tests:</strong> 113 automated tests in Vitest, including tests of who can see which data.</li>
+              <li><strong>AI:</strong> ten features on the Claude API or Google&rsquo;s Gemini API, chosen with a setting, including requirement extraction, the evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</li>
+              <li><strong>Tests:</strong> over 100 automated tests in Vitest, including tests of who can see which data.</li>
             </ul>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
+            <h3>Each requirement, checked against the CV</h3>
+            <figure><a class="zoom" href="../assets/jobfit/requirements.webp" target="_blank" rel="noopener"><img src="../assets/jobfit/requirements.webp" alt="Requirements from the posting: C# and .NET not demonstrated, object-oriented programming a partial match, testing and debugging verified, with quotes from the posting and the CV" loading="lazy" width="1398" height="510"></a><figcaption>Every requirement quotes the job ad. A match counts only when the CV quotes the evidence, and the app checks that the quote is really in the CV.</figcaption></figure>
+            <h3>How to close a gap</h3>
+            <figure><a class="zoom" href="../assets/jobfit/gap.webp" target="_blank" rel="noopener"><img src="../assets/jobfit/gap.webp" alt="Gap recommendation for C# and .NET: why it matters for this job, learning resources, a practical project, estimated learning time and how to show it to an employer" loading="lazy" width="1398" height="544"></a><figcaption>For each gap: why it matters for this job, where to learn it, a small project to prove it, and how many points it would add once verified.</figcaption></figure>
           </section>
           <section class="cs-sec" id="challenges">
             <h2>Challenges and decisions</h2>
@@ -88,15 +97,16 @@
             <div class="decision"><h3>Job ads can contain instructions</h3><p>Text from users and job ads is always treated as data, never as instructions, to guard against prompt injection.</p></div>
             <div class="decision"><h3>Personal data in a shared database</h3><p>Row-level security on every table, and automated tests that check who can see which data.</p></div>
             <div class="decision"><h3>API limits and cost</h3><p>Job-board results are cached, and Jooble for a full 24 hours, because its free key allows only 500 requests in total. AI answers are cached for 14 days (SHA-256 key), and each user gets 40 AI requests a day.</p></div>
+            <div class="decision"><h3>Running the AI for free</h3><p>I added Google&rsquo;s Gemini API next to Claude so I can use the AI on Gemini&rsquo;s free tier. The free models are often busy and slow, and a match analysis must finish within the server&rsquo;s 5-minute limit. Jobfit retries once, then switches to a backup model, and saves each finished step so a second try continues instead of starting over.</p><p class="why">Server logs record only timing and errors, never anyone&rsquo;s documents.</p></div>
             <div class="decision"><h3>AI calls fail in many ways</h3><p>Consent comes first, and the app shows clear messages for refusals, cut-off answers and rate limits.</p></div>
           </section>
           <section class="cs-sec" id="results">
             <h2>Results</h2>
             <ul>
               <li>Invite-only private beta with 10 users.</li>
-              <li>43 API routes, 12 tables with row-level security, 113 passing tests.</li>
+              <li>43 API routes, 12 tables with row-level security, over 100 passing tests.</li>
             </ul>
-            <p class="note">AI features are switched off in the current beta.</p>
+            <p class="note">The AI features currently run only for my own account, on Gemini&rsquo;s free tier.</p>
           </section>
           <nav class="cs-next" aria-label="More projects">
             <a href="../index.html#projects">All projects</a>
