@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -26,6 +26,7 @@
         <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
   </header>
   <main id="main">
     <div class="wrap">
@@ -37,89 +38,79 @@
         <div class="links"></div>
         <dl class="cs-facts"><div><dt>Role</dt><dd>UX/UI Designer</dd></div><div><dt>Team</dt><dd>2 UX/UI designers, 3 developers, 1 project manager</dd></div><div><dt>When</dt><dd>Jan – Apr 2024</dd></div><div><dt>Methods</dt><dd>User interviews, competitive analysis, prototyping, usability testing</dd></div></dl>
       </section>
-      <div class="cs-body">
-        <figure><img src="../assets/kkollect/k1.webp" alt="K-Kollect app screens: profile with wishlist and collection, home, and search" width="1800" height="1050"></figure>
-        <section>
-          <h2>My part</h2>
-          <div class="text">
-            <p>I was one of the two UX/UI designers. Together we did the design work: user interviews, competitive analysis, user flows, the screens and prototype in Figma, and usability testing. Three developers built the app and a project manager ran the project.</p>
-          </div>
-        </section>
-        <section>
-          <h2>The challenge</h2>
-          <div class="text">
+      <figure class="cs-cover"><img src="../assets/kkollect/k1.webp" alt="K-Kollect app screens: profile with wishlist and collection, home, and search" width="1800" height="1050"><figcaption>K-Kollect: profile, home and search.</figcaption></figure>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#process">Design process</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
+            <li><a href="#challenges">Challenges and decisions</a></li>
+            <li><a href="#results">Results and lessons</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="problem">
+            <h2>Problem</h2>
             <p>Photocard trading is a busy, community-driven hobby, but it happens across Instagram posts, hashtags and private messages. That makes it hard to:</p>
             <ul>
               <li><strong>Find a specific card,</strong> because collectors have to dig through many posts and accounts.</li>
               <li><strong>Trust a stranger,</strong> because social platforms give trades very little structure.</li>
               <li><strong>Keep track of a collection,</strong> including which cards you own, want and could trade.</li>
             </ul>
-          </div>
-        </section>
-        <section>
-          <h2>Research to decisions</h2>
-          <div class="text">
+          </section>
+          <section class="cs-sec" id="solution">
+            <h2>Solution</h2>
+            <p>One app for the whole collector journey: home, search, profile, wishlist, chat and trade. Collectors go from discovering a card to checking who owns it, talking to them and arranging the trade, without leaving the app.</p>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
+            <p>I was one of the two UX/UI designers. Together we did the design work: user interviews, competitive analysis, user flows, the screens and prototype in Figma, and usability testing. Three developers built the app and a project manager ran the project.</p>
+          </section>
+          <section class="cs-sec" id="process">
+            <h2>Design process</h2>
             <p>We used user interviews and a competitive analysis of existing platforms to understand how collectors search, trade and decide who to trust.</p>
             <ul>
               <li><strong>Finding cards took too long.</strong> So we designed dedicated search and filters.</li>
               <li><strong>Trust was a major concern.</strong> So profiles show ratings, location and collections before anyone starts a trade.</li>
               <li><strong>Collectors wanted to show what they have and want.</strong> So every profile has a collection and a wishlist.</li>
             </ul>
-            <figure><img src="../assets/kkollect/k-persona.webp" alt="Persona Claire, 23, a K-Pop fan who wants to trade a duplicate photocard, with her scenario and use case" loading="lazy" width="1800" height="1350"><figcaption>Persona and scenario: trading a duplicate card for a different member</figcaption></figure>
-          </div>
-        </section>
-        <section>
-          <h2>The collector journey</h2>
-          <div class="text">
-            <p>Instead of jumping between apps, collectors move through one flow: home, search, profile, wishlist, chat, trade. They go from discovering a card to checking who owns it, talking to them and arranging the trade.</p>
-          </div>
-        </section>
-        <section>
-          <h2>Home and search</h2>
-          <div class="text">
-            <p>The home screen shows card groups, recently added collections and collector activity, with search always visible. Search covers cards, albums and collectors, and can be filtered by distance.</p>
+            <figure><a class="zoom" href="../assets/kkollect/k-persona.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-persona.webp" alt="Persona Claire, 23, a K-Pop fan who wants to trade a duplicate photocard, with her scenario and use case" loading="lazy" width="1800" height="985"></a><figcaption>Persona and scenario: trading a duplicate card for a different member.</figcaption></figure>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
             <div class="split">
-            <figure><img src="../assets/kkollect/k-home.webp" alt="K-Kollect home screen" loading="lazy" width="1800" height="1350"><figcaption>Home and discovery</figcaption></figure>
-            <figure><img src="../assets/kkollect/k-search.webp" alt="K-Kollect search and filter screens" loading="lazy" width="1800" height="1350"><figcaption>Search and filters</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-home.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-home.webp" alt="K-Kollect home screen" loading="lazy" width="1800" height="1350"></a><figcaption>Home: card groups, new collections and collector activity.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-search.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-search.webp" alt="K-Kollect search and filter screens" loading="lazy" width="1800" height="1350"></a><figcaption>Search: cards, albums and collectors, filtered by distance.</figcaption></figure>
             </div>
-          </div>
-        </section>
-        <section>
-          <h2>Profiles and wishlists</h2>
-          <div class="text">
-            <p>Your own profile shows your collection and wishlist in one place, so others can see what you have and what you want. Other collectors' profiles add ratings and location, so you can judge trust before you message them.</p>
             <div class="split">
-            <figure><img src="../assets/kkollect/k-profile.webp" alt="K-Kollect profile with wishlist and collection" loading="lazy" width="1800" height="1350"><figcaption>Your collection and wishlist</figcaption></figure>
-            <figure><img src="../assets/kkollect/k-other-profile.webp" alt="Profile of another collector in K-Kollect" loading="lazy" width="1800" height="1350"><figcaption>Another collector’s profile</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-profile.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-profile.webp" alt="K-Kollect profile with wishlist and collection" loading="lazy" width="1800" height="1350"></a><figcaption>Your collection and wishlist.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-other-profile.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-other-profile.webp" alt="Profile of another collector in K-Kollect" loading="lazy" width="1800" height="1350"></a><figcaption>Another collector’s profile, with ratings and location.</figcaption></figure>
             </div>
-          </div>
-        </section>
-        <section>
-          <h2>Chat and card details</h2>
-          <div class="text">
-            <p>Built-in chat keeps trade conversations in the app. The card detail screen shows condition, location, shipping and a trade button, so people can decide quickly and with confidence.</p>
             <div class="split">
-            <figure><img src="../assets/kkollect/k-chat.webp" alt="K-Kollect chat and messages screens" loading="lazy" width="1800" height="1350"><figcaption>Messaging and trading</figcaption></figure>
-            <figure><img src="../assets/kkollect/k-card-detail.webp" alt="K-Kollect card detail screen" loading="lazy" width="1800" height="1350"><figcaption>Card details</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-chat.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-chat.webp" alt="K-Kollect chat and messages screens" loading="lazy" width="1800" height="1350"></a><figcaption>Chat: trade conversations stay in the app.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kkollect/k-card-detail.webp" target="_blank" rel="noopener"><img src="../assets/kkollect/k-card-detail.webp" alt="K-Kollect card detail screen" loading="lazy" width="1800" height="1350"></a><figcaption>Card details: condition, location, shipping and a trade button.</figcaption></figure>
             </div>
-          </div>
-        </section>
-        <section>
-          <h2>Visual language</h2>
-          <div class="text">
-            <p>A soft pink palette, photocard-style frames and rounded components give the app the energy of fan culture. The navigation and the trade actions stay plain and easy to spot, so the style doesn't get in the way of trading.</p>
-          </div>
-        </section>
-        <section>
-          <h2>What I learned</h2>
-          <div class="text">
-            <p>Niche communities have habits that general platforms don't support well, and research is how you find them. Working closely with another designer, three developers and a project manager taught me to give and take critique and to hand designs over clearly, and usability testing showed us whether search, profiles and the trade flow were clear.</p>
-          </div>
-        </section>
-        <nav class="cs-next" aria-label="More projects">
-          <a href="../index.html#projects">All projects</a>
-          <a href="jobfit.html">Next: Jobfit</a>
-        </nav>
+          </section>
+          <section class="cs-sec" id="challenges">
+            <h2>Challenges and decisions</h2>
+            <div class="decision"><h3>Balancing style and usability</h3><p>A soft pink palette, photocard-style frames and rounded components give the app the energy of fan culture, while the navigation and trade actions stay plain and easy to spot.</p></div>
+            <div class="decision"><h3>Organising many cards</h3><p>Collections and wishlists had to hold a lot of cards and still be easy to scan.</p></div>
+            <div class="decision"><h3>Building confidence before a trade</h3><p>Profiles, ratings, card details and in-app chat help people feel safer trading with strangers.</p></div>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results and lessons</h2>
+            <p>Usability testing showed us whether search, profiles and the trade flow were clear before handing the designs to the developers.</p>
+            <p>Niche communities have habits that general platforms don't support well, and research is how you find them. Working closely with another designer, three developers and a project manager taught me to give and take critique and to hand designs over clearly.</p>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="jobfit.html">Next: Jobfit</a>
+          </nav>
+        </div>
       </div>
     </div>
   </main>

@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -26,6 +26,7 @@
         <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
   </header>
   <main id="main">
     <div class="wrap">
@@ -37,34 +38,68 @@
         <div class="links"><a class="btn" href="https://youtube.com/shorts/_LTbAN0v-o4" target="_blank" rel="noopener">Watch demo</a><a class="btn ghost" href="https://github.com/YarZarM/Migraine_Junction" target="_blank" rel="noopener">App repo</a><a class="btn ghost" href="https://github.com/MSenseJunction/migrained_LSTM" target="_blank" rel="noopener">LSTM service</a></div>
         <dl class="cs-facts"><div><dt>Role</dt><dd>Mobile developer</dd></div><div><dt>Team</dt><dd>Hackathon team, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>14 – 16 Nov 2025, Junction 2025</dd></div><div><dt>Stack</dt><dd>React Native (Expo), Express, Supabase, Keras, FastAPI</dd></div></dl>
       </section>
-      <div class="cs-body">
-        <section>
-          <h2>The idea</h2>
-          <div class="text">
-            <p>Migraines often follow patterns in workload, stress and sleep. If an app can see the risk rising, it can warn the person early enough to act.</p>
-          </div>
-        </section>
-        <section>
-          <h2>My part</h2>
-          <div class="text">
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#technical">Technical implementation</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
+            <li><a href="#challenges">Challenges and decisions</a></li>
+            <li><a href="#results">Results</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="problem">
+            <h2>Problem</h2>
+            <p>Migraines often follow patterns in workload, stress and sleep, but people usually notice them only when the pain has started. If an app could see the risk rising, it could warn them early enough to act.</p>
+          </section>
+          <section class="cs-sec" id="solution">
+            <h2>Solution</h2>
+            <p>The app forecasts the risk of a migraine in the next hour from workload, stress and heart-rate variability. When the risk passes a set limit, it sends a push notification, and it shows the top 3 factors behind each forecast.</p>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
             <ul>
               <li>Built the main screen of the React Native (Expo) app.</li>
-              <li>Worked on push notifications from the Express and Supabase back end through Firebase Cloud Messaging. An alert goes out when the predicted risk passes a set limit.</li>
+              <li>Worked on push notifications from the Express and Supabase back end through Firebase Cloud Messaging: an alert goes out when the predicted risk passes a set limit.</li>
             </ul>
-          </div>
-        </section>
-        <section>
-          <h2>The team's data and model</h2>
-          <div class="text">
-            <p>The model was trained on 14,400 hours (600 days) of synthetic data: workload, stress and heart-rate variability. The data was standard-scaled, cut into 24-hour windows and split 70/15/15 in time order.</p>
-            <p>A two-layer LSTM in Keras (64 and 32 units, with dropout and early stopping) reached a test error (MAE) of 0.057 on the synthetic data. A FastAPI service returns the next-hour risk and the top 3 contributing factors, using integrated gradients.</p>
-            <p class="note">The data is synthetic. This is a working prototype of the pipeline, not a validated medical tool.</p>
-          </div>
-        </section>
-        <nav class="cs-next" aria-label="More projects">
-          <a href="../index.html#projects">All projects</a>
-          <a href="king-of-cards.html">Next: King of Cards</a>
-        </nav>
+          </section>
+          <section class="cs-sec" id="technical">
+            <h2>Technical implementation</h2>
+            <ul>
+              <li><strong>Data:</strong> 14,400 hours (600 days) of synthetic hourly data: workload, stress and heart-rate variability, standard-scaled and cut into 24-hour windows.</li>
+              <li><strong>Model:</strong> a two-layer LSTM in Keras (64 and 32 units, with dropout and early stopping), trained on a 70/15/15 split in time order.</li>
+              <li><strong>Service:</strong> FastAPI returns the next-hour risk and the top 3 contributing factors, using integrated gradients.</li>
+              <li><strong>App:</strong> React Native (Expo) with an Express and Supabase back end and Firebase Cloud Messaging for alerts.</li>
+            </ul>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
+            <p>The team's demo video shows the app from forecast to alert.</p>
+            <div class="video-short"><iframe src="https://www.youtube-nocookie.com/embed/_LTbAN0v-o4" title="MigraineMSense demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          </section>
+          <section class="cs-sec" id="challenges">
+            <h2>Challenges and decisions</h2>
+            <div class="decision"><h3>No real health data in a hackathon</h3><p>The team trained on synthetic data and says so clearly: this is a working prototype of the pipeline, not a validated medical tool.</p></div>
+            <div class="decision"><h3>Forecasts that don't cheat</h3><p>The data was split in time order (70/15/15), so the model is always tested on hours that come after the ones it learned from, just like a real forecast.</p></div>
+            <div class="decision"><h3>A risk number people can act on</h3><p>Each forecast comes with its top 3 factors, so the user can see why the risk is high.</p></div>
+            <div class="decision"><h3>Alerts that don't become noise</h3><p>A notification goes out only when the predicted risk passes a set limit.</p></div>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results</h2>
+            <ul>
+              <li><strong>Working end-to-end prototype:</strong> data pipeline, LSTM model, REST API and mobile app with alerts.</li>
+              <li><strong>Test error (MAE) of 0.057</strong> on the synthetic data.</li>
+            </ul>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="king-of-cards.html">Next: King of Cards</a>
+          </nav>
+        </div>
       </div>
     </div>
   </main>

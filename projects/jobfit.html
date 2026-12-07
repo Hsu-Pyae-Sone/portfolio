@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -26,6 +26,7 @@
         <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
   </header>
   <main id="main">
     <div class="wrap">
@@ -37,47 +38,71 @@
         <div class="links"><a class="btn" href="https://jobfitapp.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn ghost" href="https://github.com/Hsu-Pyae-Sone/jobfit" target="_blank" rel="noopener">GitHub</a></div>
         <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>Invite-only private beta, 10 users</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Vercel</dd></div></dl>
       </section>
-      <div class="cs-body">
-        <section>
-          <h2>The problem</h2>
-          <div class="text">
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#technical">Technical implementation</a></li>
+            <li><a href="#challenges">Challenges and decisions</a></li>
+            <li><a href="#results">Results</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="problem">
+            <h2>Problem</h2>
             <p>Job seekers send the same CV to very different jobs, and it's hard to tell which requirements they actually meet. AI tools can rewrite a CV in seconds, but they also make up experience the person doesn't have.</p>
             <p>I wanted a tool that tailors applications quickly while every claim stays traceable to the user's own words.</p>
-          </div>
-        </section>
-        <section>
-          <h2>What I built</h2>
-          <div class="text">
+          </section>
+          <section class="cs-sec" id="solution">
+            <h2>Solution</h2>
+            <p>Jobfit reads a job ad, pulls out what the employer is asking for, and checks each requirement against the user's own CV. It then helps tailor the CV and cover letter for that job, and keeps every application in one tracker.</p>
+            <ul>
+              <li><strong>Find jobs:</strong> search across 5 job boards from one place.</li>
+              <li><strong>Understand the job:</strong> requirements are extracted from the ad and matched against evidence in the CV.</li>
+              <li><strong>Tailor:</strong> CV tailoring, a cover letter and a final review, all based only on what the user has written.</li>
+              <li><strong>Track:</strong> every application and its status in one list.</li>
+            </ul>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
+            <p>I designed, built, tested and deployed Jobfit on my own, from the database schema and API to the interface and the release to beta users.</p>
+            <p>I built it with Claude Code as my coding agent. I split the work into small tasks, reviewed every change before accepting it, and checked the result with tests and type checks before committing.</p>
+          </section>
+          <section class="cs-sec" id="technical">
+            <h2>Technical implementation</h2>
             <ul>
               <li><strong>Front end:</strong> React and Next.js in TypeScript with Material UI and Tailwind CSS, deployed on Vercel.</li>
-              <li><strong>Back end:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
+              <li><strong>API:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
               <li><strong>Database:</strong> a 12-table PostgreSQL database on Supabase, built with SQL migrations, with row-level security on every table.</li>
-              <li><strong>Job data:</strong> 5 job-board APIs with a 24-hour cache, so the app stays within a 500-request limit.</li>
+              <li><strong>Job data:</strong> 5 job-board APIs behind a 24-hour cache.</li>
+              <li><strong>AI:</strong> ten features on the Claude API, including requirement extraction, the evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</li>
+              <li><strong>Tests:</strong> 94 automated tests in Vitest, including tests of who can see which data.</li>
             </ul>
-          </div>
-        </section>
-        <section>
-          <h2>AI features</h2>
-          <div class="text">
-            <p>Ten features run on the Claude API, including job-requirement extraction, an evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</p>
+          </section>
+          <section class="cs-sec" id="challenges">
+            <h2>Challenges and decisions</h2>
+            <div class="decision"><h3>AI makes up experience</h3><p>Truth checks run in code, not in the model. Quoted evidence must appear in the user's own text, or the match is downgraded. Numbers the user never gave are flagged, and the match score is calculated by code.</p><p class="why">A tool that helps people apply for jobs can't put claims in their mouth.</p></div>
+            <div class="decision"><h3>Job ads can contain instructions</h3><p>Text from users and job ads is always treated as data, never as instructions, to guard against prompt injection.</p></div>
+            <div class="decision"><h3>Personal data in a shared database</h3><p>Row-level security on every table, and automated tests that check who can see which data.</p></div>
+            <div class="decision"><h3>API limits and cost</h3><p>A 24-hour cache keeps the job boards within a 500-request limit. AI answers are cached for 14 days (SHA-256 key), and each user gets 40 AI requests a day.</p></div>
+            <div class="decision"><h3>AI calls fail in many ways</h3><p>Consent comes first, and the app shows clear messages for refusals, cut-off answers and rate limits.</p></div>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results</h2>
             <ul>
-              <li><strong>Truth checks in code:</strong> quoted evidence must appear in the user's own text, or the match is downgraded. Numbers the user never gave are flagged. The match score is calculated by code, not by the model.</li>
-              <li><strong>Security:</strong> text from users and job ads is treated as data, not instructions, to guard against prompt injection.</li>
-              <li><strong>Cost and errors:</strong> a 14-day answer cache (SHA-256 key), 40 AI requests per user per day, consent first, and clear messages for refusals, cut-off answers and rate limits.</li>
+              <li>Invite-only private beta with 10 users.</li>
+              <li>43 API routes, 12 tables with row-level security, 94 passing tests.</li>
             </ul>
             <p class="note">AI features are switched off in the current beta.</p>
-          </div>
-        </section>
-        <section>
-          <h2>Quality</h2>
-          <div class="text">
-            <p>94 automated tests pass in Vitest, including tests of who can see which data. I built Jobfit with Claude Code as my coding agent: I planned small tasks, reviewed every change before accepting it, and checked the results with tests and type checks.</p>
-          </div>
-        </section>
-        <nav class="cs-next" aria-label="More projects">
-          <a href="../index.html#projects">All projects</a>
-          <a href="stakes.html">Next: Stakes by Kaleva</a>
-        </nav>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="stakes.html">Next: Stakes by Kaleva</a>
+          </nav>
+        </div>
       </div>
     </div>
   </main>

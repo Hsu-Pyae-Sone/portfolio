@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -26,6 +26,7 @@
         <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
   </header>
   <main id="main">
     <div class="wrap">
@@ -37,33 +38,60 @@
         <div class="links"><a class="btn" href="https://store.steampowered.com/app/3299520/King_of_Cards/" target="_blank" rel="noopener">View on Steam</a></div>
         <dl class="cs-facts"><div><dt>Role</dt><dd>Shop and items, testing and bug fixing</dd></div><div><dt>Team</dt><dd>3 developers, including <a href="https://arkar-myint-myat.vercel.app/" target="_blank" rel="noopener">Arkar Myint Myat</a></dd></div><div><dt>When</dt><dd>Jun – Nov 2024</dd></div><div><dt>Stack</dt><dd>Godot 4 prototype, then Unity and C#</dd></div></dl>
       </section>
-      <div class="cs-body">
-        <figure><img src="../assets/kingofcards/cover.webp" alt="King of Cards key art: pixel-art heroes in front of mountains" width="460" height="215" loading="lazy" style="width:100%;image-rendering:pixelated"></figure>
-        <section>
-          <h2>From prototype to release</h2>
-          <div class="text">
-            <p>The game started as StickMan Card, a prototype in Godot 4. The team then moved it to Unity and C# and released it on Steam: in Early Access on 14 November 2024 and in full on 23 November 2024.</p>
-          </div>
-        </section>
-        <section>
-          <h2>My part</h2>
-          <div class="text">
+      <figure class="cs-cover"><img src="../assets/kingofcards/cover.webp" alt="King of Cards key art: pixel-art heroes in front of mountains" width="460" height="215"><figcaption>King of Cards on Steam.</figcaption></figure>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#technical">Technical implementation</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
+            <li><a href="#results">Results and lessons</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="overview">
+            <h2>Overview</h2>
+            <p>Players fight monsters with cards, manage their time, buy new cards, build their stats and climb a dungeon tower to become the strongest. The game started as StickMan Card, a prototype in Godot 4, and the team then moved it to Unity and C#.</p>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
             <ul>
               <li><strong>Shop and items:</strong> built the first version of the shop's item list, prices and item display, delivered through Git branches and pull requests.</li>
               <li><strong>Testing and bug fixing:</strong> played through the game to find bugs and fixed them before release.</li>
             </ul>
-          </div>
-        </section>
-        <section>
-          <h2>What it taught me</h2>
-          <div class="text">
+          </section>
+          <section class="cs-sec" id="technical">
+            <h2>Technical implementation</h2>
+            <ul>
+              <li><strong>Prototype:</strong> Godot 4 and GDScript, where the first shop and item display were built.</li>
+              <li><strong>Release version:</strong> Unity and C#.</li>
+              <li><strong>Workflow:</strong> a three-person team working in Git branches with pull requests.</li>
+            </ul>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
+            <figure><a class="zoom" href="../assets/kingofcards/s2.webp" target="_blank" rel="noopener"><img src="../assets/kingofcards/s2.webp" alt="The King of Cards shop: a shopkeeper next to cards and items for sale" loading="lazy" width="1600" height="922"></a><figcaption>The shop, where players buy cards and items.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kingofcards/s1.webp" target="_blank" rel="noopener"><img src="../assets/kingofcards/s1.webp" alt="Turn-based card combat in a cave, with the player's hand of cards at the bottom" loading="lazy" width="1600" height="903"></a><figcaption>Turn-based card combat.</figcaption></figure>
+            <div class="split">
+            <figure><a class="zoom" href="../assets/kingofcards/s3.webp" target="_blank" rel="noopener"><img src="../assets/kingofcards/s3.webp" alt="A battle in a dungeon hall" loading="lazy" width="1600" height="873"></a><figcaption>Dungeon battle.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/kingofcards/s6.webp" target="_blank" rel="noopener"><img src="../assets/kingofcards/s6.webp" alt="A battle against several monsters in a cave arena" loading="lazy" width="1600" height="893"></a><figcaption>Fighting several enemies.</figcaption></figure>
+            </div>
+            <p class="note">Screenshots from the Steam store page.</p>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results and lessons</h2>
+            <ul>
+              <li><strong>Released on Steam:</strong> in Early Access on 14 November 2024 and in full on 23 November 2024.</li>
+            </ul>
             <p>Shipping something to a public store meant working to a release date with a small team, reviewing each other's changes and testing the full game rather than single features.</p>
-          </div>
-        </section>
-        <nav class="cs-next" aria-label="More projects">
-          <a href="../index.html#projects">All projects</a>
-          <a href="recovio.html">Next: Recovio</a>
-        </nav>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="recovio.html">Next: Recovio</a>
+          </nav>
+        </div>
       </div>
     </div>
   </main>

@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -26,6 +26,7 @@
         <a class="btn" href="../assets/cv/Hsu_Pyae_Sone_CV.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
+    <div class="read-progress" aria-hidden="true"><i></i></div>
   </header>
   <main id="main">
     <div class="wrap">
@@ -37,75 +38,76 @@
         <div class="links"></div>
         <dl class="cs-facts"><div><dt>Role</dt><dd>UX/UI Designer</dd></div><div><dt>Team</dt><dd>2 designers, 3 developers, 1 project manager</dd></div><div><dt>When</dt><dd>Jan – May 2025</dd></div><div><dt>Methods</dt><dd>Interviews, wireframes, prototypes, usability tests</dd></div></dl>
       </section>
-      <div class="cs-body">
-        <figure><img src="../assets/recovio/r1.webp" alt="Recovio start and login screens" width="1800" height="1050"></figure>
-        <section>
-          <h2>My part</h2>
-          <div class="text">
-            <p>We worked in weekly sprints with stand-ups and Jira. I designed 40% of the screens and flows in Figma and ran usability tests with 10 participants.</p>
-            <p class="note">The app is still in development.</p>
-          </div>
-        </section>
-        <section>
-          <h2>The challenge</h2>
-          <div class="text">
+      <figure class="cs-cover"><img src="../assets/recovio/r1.webp" alt="Recovio start and login screens" width="1800" height="1050"><figcaption>Recovio start and sign-in screens.</figcaption></figure>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="Sections of this case study">
+          <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#process">Design process</a></li>
+            <li><a href="#walkthrough">Visual walkthrough</a></li>
+            <li><a href="#challenges">Challenges and decisions</a></li>
+            <li><a href="#results">Results and lessons</a></li>
+          </ul>
+        </nav>
+        <div class="cs-body cs-content">
+          <section class="cs-sec" id="problem">
+            <h2>Problem</h2>
             <p>Most digital wellbeing tools only show screen time. In our research, awareness on its own didn't lead to change. Recovery also felt isolating, and knowing the right choice is different from making it in the moment.</p>
-          </div>
-        </section>
-        <section>
-          <h2>Research to decisions</h2>
-          <div class="text">
+          </section>
+          <section class="cs-sec" id="solution">
+            <h2>Solution</h2>
+            <p>An app organised around a 28-day education and recovery journey, with one connected flow: home, check-in, education, simulation, rehearsal, community and profile. Users learn, reflect, and practise healthier choices in a safe place before they face them in real life.</p>
+          </section>
+          <section class="cs-sec" id="contribution">
+            <h2>My contribution</h2>
+            <p>We worked in an agile team with weekly sprints, stand-ups and Jira. I designed 40% of the screens and flows in Figma and ran usability tests with 10 participants.</p>
+          </section>
+          <section class="cs-sec" id="process">
+            <h2>Design process</h2>
+            <p>We ran user and stakeholder interviews, then turned each insight into a design decision:</p>
             <ul>
               <li><strong>Awareness didn't always lead to action.</strong> So we added daily tasks, check-ins and guided next steps.</li>
-              <li><strong>Recovery needed structure.</strong> So the app is organised around a 28-day education and recovery journey.</li>
+              <li><strong>Recovery needed structure.</strong> So the app follows a 28-day education and recovery journey.</li>
               <li><strong>People needed a safe place to practise.</strong> So we added Simulation and Rehearsal.</li>
             </ul>
-          </div>
-        </section>
-        <section>
-          <h2>Daily check-in</h2>
-          <div class="text">
-            <p>Records mood, emotions, cravings, screen-time behaviour and daily goals, kept guided and visual.</p>
-            <figure><img src="../assets/recovio/r-home.webp" alt="Recovio daily check-in screens" loading="lazy" width="1800" height="1350"><figcaption>Check-in and daily overview</figcaption></figure>
-          </div>
-        </section>
-        <section>
-          <h2>Education journey</h2>
-          <div class="text">
-            <p>Short topics such as withdrawal, guilt and shame, and emotional regulation, paired with journaling, meditation and small daily actions.</p>
-            <figure><img src="../assets/recovio/r-education.webp" alt="Recovio education screens" loading="lazy" width="1800" height="1350"><figcaption>The 28-day education journey</figcaption></figure>
-          </div>
-        </section>
-        <section>
-          <h2>Simulation and rehearsal</h2>
-          <div class="text">
-            <p>Simulation lets people explore everyday scenarios and their consequences safely. Rehearsal asks them to respond to a trigger situation, gives feedback, and lets them try again.</p>
+            <p>From there: wireframes, a prototype in Figma, and usability testing with 10 participants.</p>
+          </section>
+          <section class="cs-sec" id="walkthrough">
+            <h2>Visual walkthrough</h2>
+            <figure><a class="zoom" href="../assets/recovio/r-home.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-home.webp" alt="Recovio daily check-in screens" loading="lazy" width="1800" height="1350"></a><figcaption>Daily check-in: mood, emotions, cravings, screen-time behaviour and daily goals.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/recovio/r-education.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-education.webp" alt="Recovio education screens" loading="lazy" width="1800" height="1350"></a><figcaption>The education journey: short topics paired with journaling, meditation and small daily actions.</figcaption></figure>
             <div class="split">
-            <figure><img src="../assets/recovio/r-simulation.webp" alt="Recovio simulation screens" loading="lazy" width="1800" height="1350"><figcaption>Simulation</figcaption></figure>
-            <figure><img src="../assets/recovio/r-rehearsal.webp" alt="Recovio rehearsal screens" loading="lazy" width="1800" height="1350"><figcaption>Rehearsal</figcaption></figure>
+            <figure><a class="zoom" href="../assets/recovio/r-simulation.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-simulation.webp" alt="Recovio simulation screens" loading="lazy" width="1800" height="1350"></a><figcaption>Simulation: everyday scenarios and their consequences.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/recovio/r-rehearsal.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-rehearsal.webp" alt="Recovio rehearsal screens" loading="lazy" width="1800" height="1350"></a><figcaption>Rehearsal: respond to a trigger, get feedback, try again.</figcaption></figure>
             </div>
-          </div>
-        </section>
-        <section>
-          <h2>Community and progress</h2>
-          <div class="text">
-            <p>A peer forum with posts, reactions and topic-based discussions, and a profile with badges designed to encourage rather than compete.</p>
             <div class="split">
-            <figure><img src="../assets/recovio/r-community.webp" alt="Recovio community forum screens" loading="lazy" width="1800" height="1350"><figcaption>Community forum</figcaption></figure>
-            <figure><img src="../assets/recovio/r-profile.webp" alt="Recovio profile screens" loading="lazy" width="1800" height="1350"><figcaption>Profile and progress</figcaption></figure>
+            <figure><a class="zoom" href="../assets/recovio/r-community.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-community.webp" alt="Recovio community forum screens" loading="lazy" width="1800" height="1350"></a><figcaption>Community: posts, reactions and topic discussions.</figcaption></figure>
+            <figure><a class="zoom" href="../assets/recovio/r-profile.webp" target="_blank" rel="noopener"><img src="../assets/recovio/r-profile.webp" alt="Recovio profile screens" loading="lazy" width="1800" height="1350"></a><figcaption>Profile: progress and encouraging badges.</figcaption></figure>
             </div>
-          </div>
-        </section>
-        <section>
-          <h2>What I learned</h2>
-          <div class="text">
-            <p>Behaviour-change products need more than awareness tools. Working across design and development also taught me to balance user needs against technical limits and sprint deadlines, which I now apply as a developer.</p>
-          </div>
-        </section>
-        <nav class="cs-next" aria-label="More projects">
-          <a href="../index.html#projects">All projects</a>
-          <a href="kkollect.html">Next: K-Kollect</a>
-        </nav>
+          </section>
+          <section class="cs-sec" id="challenges">
+            <h2>Challenges and decisions</h2>
+            <div class="decision"><h3>Awareness is not change</h3><p>Beyond tracking, the app gives people ways to practise: Simulation for exploring consequences and Rehearsal for responding to triggers.</p></div>
+            <div class="decision"><h3>A sensitive topic</h3><p>Soft greens, rounded cards and gentle feedback instead of judgemental messages. Badges reward progress without making it a competition.</p></div>
+            <div class="decision"><h3>Design meets development</h3><p>Working with three developers in weekly sprints meant balancing what users needed against technical limits and deadlines.</p></div>
+          </section>
+          <section class="cs-sec" id="results">
+            <h2>Results and lessons</h2>
+            <ul>
+              <li>Usability tests with 10 participants.</li>
+              <li>I designed 40% of the screens and flows.</li>
+            </ul>
+            <p class="note">The app is still in development.</p>
+            <p>Behaviour-change products need more than awareness tools. Working across design and development taught me to balance user needs against technical limits and sprint deadlines, which I now apply as a developer.</p>
+          </section>
+          <nav class="cs-next" aria-label="More projects">
+            <a href="../index.html#projects">All projects</a>
+            <a href="kkollect.html">Next: K-Kollect</a>
+          </nav>
+        </div>
       </div>
     </div>
   </main>
