@@ -32,11 +32,11 @@
     <div class="wrap">
       <section class="cs-hero">
         <a class="back" href="../index.html#projects">Back to all projects</a>
-        <div class="tags"><span class="tag live">Live</span><span class="tag">Full stack</span><span class="tag">AI</span></div>
+        <div class="tags"><span class="tag live">In progress</span><span class="tag">Full stack</span><span class="tag">AI</span></div>
         <h1>Jobfit</h1>
         <p class="lede">A web platform that helps job seekers understand what a job asks for, tailor their CV to it, and keep track of their applications.</p>
         <div class="links"><a class="btn" href="https://jobfitapp.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn ghost" href="https://github.com/Hsu-Pyae-Sone/jobfit" target="_blank" rel="noopener">GitHub</a></div>
-        <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>Live, in use for my own job search</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Claude or Gemini API, Vercel</dd></div></dl>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Developer: design, build, testing, deployment</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Status</dt><dd>In progress; a working version is online for my own use</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase, Claude or Gemini API, Vercel</dd></div></dl>
       </section>
       <figure class="cs-cover"><img src="../assets/jobfit/score.webp" alt="Jobfit match analysis for a junior .NET developer job: 67 out of 100, a potential of 100 after the selected gaps are closed, and a table showing how each category adds to the score" width="1398" height="1015"><figcaption>A match analysis of a real job ad against my own CV. The score is calculated in code, and the table shows exactly how.</figcaption></figure>
 
@@ -70,14 +70,14 @@
           </section>
           <section class="cs-sec" id="contribution">
             <h2>My contribution</h2>
-            <p>I designed, built, tested and deployed Jobfit on my own, from the database schema and API to the interface and the deployment on Vercel.</p>
-            <p>I built it with Claude Code as my coding agent. I split the work into small tasks, reviewed every change before accepting it, and checked the result with tests and type checks before committing.</p>
+            <p>I am designing, building and testing Jobfit on my own, from the database schema and API to the interface and the deployment on Vercel.</p>
+            <p>I build it with Claude Code as my coding agent. I split the work into small tasks, review every change before accepting it, and check the result with tests and type checks before committing.</p>
           </section>
           <section class="cs-sec" id="technical">
             <h2>Technical implementation</h2>
             <ul>
               <li><strong>Front end:</strong> React and Next.js in TypeScript with Material UI and Tailwind CSS, deployed on Vercel.</li>
-              <li><strong>API:</strong> 43 REST API routes. All incoming data is validated with Zod.</li>
+              <li><strong>API:</strong> 51 REST API routes. All incoming data is validated with Zod.</li>
               <li><strong>Database:</strong> a 12-table PostgreSQL database on Supabase, built with SQL migrations, with row-level security on every table.</li>
               <li><strong>Job data:</strong> 5 job-board APIs, with results cached for 1 to 24 hours depending on each source&rsquo;s limits.</li>
               <li><strong>AI:</strong> ten features on the Claude API or Google&rsquo;s Gemini API, chosen with a setting, including requirement extraction, the evidence check, CV tailoring, cover letters, a final review and reading text from images. Every answer must follow a JSON schema and is checked again with Zod.</li>
@@ -103,8 +103,8 @@
           <section class="cs-sec" id="results">
             <h2>Results</h2>
             <ul>
-              <li>Live on Vercel, and I use it in my own job search. Sign-in and row-level security are in place, so it can open to more users later.</li>
-              <li>43 API routes, 12 tables with row-level security, over 100 passing tests.</li>
+              <li>Still in progress: a working version runs on Vercel for my own use. Sign-in and row-level security are in place, so it can open to more users later.</li>
+              <li>51 API routes, 12 tables with row-level security, over 100 passing tests.</li>
             </ul>
             <p class="note">The AI features currently run only for my own account, on Gemini&rsquo;s free tier.</p>
           </section>
