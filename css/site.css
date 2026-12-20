@@ -126,42 +126,11 @@ p { margin: 0 0 1em; }
 .hero .bio { color: var(--slate); max-width: 52ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.75rem; }
 
-/* portrait with the build checklist overlapping its lower corner */
-.hero-visual { position: relative; padding-bottom: 9rem; }
+/* portrait */
+.hero-visual { position: relative; }
 .portrait {
   width: 78%; height: auto; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: 20px; background: var(--cyan-soft);
-}
-.hero-visual .proof { position: absolute; left: 0; bottom: 0; width: min(390px, 86%); }
-
-/* the build checklist */
-.proof {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 1px 0 var(--line), 0 24px 48px -28px rgb(27 31 42 / 0.35);
-  overflow: hidden;
-}
-.proof-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--line); font-size: var(--t-sm);
-}
-.proof-bar strong { font-family: var(--font-display); font-size: var(--t-base); }
-.proof-bar a { color: var(--slate); font-size: 0.8rem; }
-.proof ul { list-style: none; margin: 0; padding: 0.6rem 0; font-family: var(--font-mono); font-size: 0.84rem; }
-.proof li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.4rem; padding: 0.42rem 1.1rem; line-height: 1.45; }
-.proof li::before { content: "✓"; color: var(--cyan-ink); font-weight: 700; }
-.proof li span { color: var(--slate); }
-.proof-foot {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  border-top: 1px solid var(--line); padding: 0.8rem 1.1rem; font-size: var(--t-sm);
-  background: var(--snow);
-}
-.proof-foot .pass { color: var(--cyan-ink); font-weight: 600; white-space: nowrap; }
-
-/* one orchestrated load moment: the checklist ticks in */
-@media (prefers-reduced-motion: no-preference) {
-  .js .proof li, .js .proof-foot { opacity: 0; transform: translateY(4px); }
-  .js .proof.run li, .js .proof.run .proof-foot { animation: tick 0.35s ease-out forwards; animation-delay: calc(var(--i) * 260ms + 300ms); }
-  @keyframes tick { to { opacity: 1; transform: none; } }
 }
 
 /* ---------- Sections ---------- */
@@ -379,7 +348,6 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
   .grid-2, .grid-3, .split { grid-template-columns: 1fr; }
   .hero-visual { padding-bottom: 0; }
   .portrait { width: 66%; margin: 0 auto; }
-  .hero-visual .proof { position: relative; width: 100%; margin-top: -3.5rem; }
   .skill-row { grid-template-columns: 1fr; gap: 0.6rem; }
   .facts div { grid-template-columns: 1fr; gap: 0.15rem; }
   .more-list li { grid-template-columns: 1fr; gap: 0.2rem; }

@@ -18,13 +18,6 @@ if (toggle && nav) {
   });
 }
 
-// Hero checklist: each line ticks in once on load
-const proof = document.querySelector(".proof");
-if (proof) {
-  proof.querySelectorAll("li, .proof-foot").forEach((el, i) => el.style.setProperty("--i", i));
-  requestAnimationFrame(() => proof.classList.add("run"));
-}
-
 // Footer year
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
