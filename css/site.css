@@ -133,6 +133,41 @@ p { margin: 0 0 1em; }
   border-radius: 20px; background: var(--cyan-soft);
 }
 
+/* sakura petals and stars floating around the portrait (decoration only) */
+.floaties { position: absolute; top: -6%; bottom: -6%; left: 14%; right: -5%; pointer-events: none; z-index: 1; }
+.petal {
+  position: absolute; left: var(--x); top: -4%;
+  width: calc(15px * var(--s)); height: calc(19px * var(--s));
+  background: linear-gradient(135deg, #ffe3ef 0%, #f7a8cb 60%, #ec7fb2 100%);
+  border-radius: 150% 0 150% 0; opacity: 0;
+  animation: petal-fall var(--t) linear var(--d) infinite, petal-sway calc(var(--t) / 3) ease-in-out var(--d) infinite alternate;
+}
+.star {
+  position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: star-twinkle 3.2s ease-in-out var(--d) infinite;
+}
+.star.gold { background: #f2c94c; }
+.star.cyan { background: var(--cyan); }
+@keyframes petal-fall {
+  0% { top: -4%; opacity: 0; }
+  10% { opacity: 0.9; }
+  85% { opacity: 0.85; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes petal-sway {
+  from { transform: translateX(-14px) rotate(-25deg); }
+  to { transform: translateX(18px) rotate(200deg); }
+}
+@keyframes star-twinkle {
+  0%, 100% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0.45; }
+  50% { transform: translateY(-6px) scale(1.1) rotate(18deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal { display: none; }
+  .star { animation: none; opacity: 0.85; }
+}
+
 /* ---------- Sections ---------- */
 .section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
 .section-head { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -348,6 +383,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
   .grid-2, .grid-3, .split { grid-template-columns: 1fr; }
   .hero-visual { padding-bottom: 0; }
   .portrait { width: 66%; margin: 0 auto; }
+  .floaties { left: 10%; right: 10%; }
   .skill-row { grid-template-columns: 1fr; gap: 0.6rem; }
   .facts div { grid-template-columns: 1fr; gap: 0.15rem; }
   .more-list li { grid-template-columns: 1fr; gap: 0.2rem; }
